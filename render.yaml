@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: detect-dashboard
+    runtime: docker
+    plan: free
+    region: oregon
+    healthCheckPath: /api/health
+    envVars:
+      - key: DETECT_DATA_DIR
+        value: /tmp/detect
+      - key: DETECT_REMOTE_ONLY
+        value: "1"
+      - key: DETECT_TRUST_PROXY
+        value: "1"
+      - key: DETECT_SETUP_TOKEN
+        generateValue: true
+      - key: DETECT_ADMIN_USER
+        sync: false
+      - key: DETECT_ADMIN_PASSWORD
+        sync: false
