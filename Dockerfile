@@ -8,7 +8,7 @@ ENV PYTHONUNBUFFERED=1 \
 WORKDIR /app
 
 COPY deploy.zip /tmp/deploy.zip
-RUN python -c "import zipfile,os; zipfile.ZipFile('/tmp/deploy.zip').extractall('/app'); print('APP:', os.listdir('/app')); print('DASH:', os.listdir('/app/dashboard') if os.path.isdir('/app/dashboard') else 'MISSING')"
+RUN python -c "import zipfile; zipfile.ZipFile('/tmp/deploy.zip').extractall('/app')"
 RUN test -f /app/dashboard/server.py
 RUN mkdir -p /tmp/detect
 
